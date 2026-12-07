@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 1000
 
       - name: Get response templates
         uses: actions/checkout@v5
@@ -60,12 +62,11 @@ jobs:
 
       - name: Get changed files
         id: changed-files
-        uses: tj-actions/changed-files@v47
-        with:
-          base_sha: ${{ github.event.repository.default_branch }}
-          files: |
-            src/static/app.js
-            src/static/styles.css
+        run: |
+          git fetch --no-tags --prune --depth=1000 origin "+refs/heads/${{ github.event.repository.default_branch }}:refs/remotes/origin/base"
+          files=$(git diff --name-only origin/base...HEAD -- src/static/app.js src/static/styles.css | tr '\n' ' ')
+          echo "all_changed_files=$files" >> "$GITHUB_OUTPUT"
+          echo "Changed files: $files"
 
       - name: Check if app.js was modified
         id: check-app-js
