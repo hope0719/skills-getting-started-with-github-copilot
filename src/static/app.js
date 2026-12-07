@@ -20,12 +20,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const spotsLeft = details.max_participants - details.participants.length;
 
-        activityCard.innerHTML = `
-          <h4>${name}</h4>
+        activityCard.innerHTML = `<h4>${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
-        `;
+          <section class="participants">
+            <strong>Participants</strong>
+            <ul class="participant-list"></ul>
+          </section>`;
+
+        const participantsList = activityCard.querySelector(".participant-list");
+        details.participants.forEach((email) => {
+          const item = document.createElement("li");
+          const label = document.createElement("span");
+          label.textContent = email;
+          const removeButton = document.createElement("button");
+          removeButton.className = "delete-participant";
+          removeButton.title = `Unregister ${email}`;
+          removeButton.setAttribute("aria-label", `Unregister ${email}`);
+          removeButton.textContent = "\u00d7";
+          removeButton.addEventListener("click", async () => {
+            const response = await fetch(
+              `/activities/${encodeURIComponent(name)}/signup?email=${encodeURIComponent(email)}`,
+              { method: "DELETE" }
+            );
+            if (response.ok) {
+              fetchActivities();
+            }
+          });
+          item.append(label, removeButton);
+          participantsList.appendChild(item);
+        });
 
         activitiesList.appendChild(activityCard);
 

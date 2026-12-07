@@ -142,3 +142,40 @@ footer {
   padding: 20px;
   color: #666;
 }
+
+.participants {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f5f7fb;
+  border-radius: 10px;
+}
+
+.participants > strong {
+  color: #34425e;
+}
+
+.participant-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.participant-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  margin-top: 0.35rem;
+  background: #fff;
+  border-radius: 6px;
+  color: #44516a;
+}
+
+.delete-participant {
+  border: 0;
+  background: transparent;
+  color: #c0392b;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
